@@ -1,0 +1,89 @@
+{
+  "default_provider": "dashscope",
+  "providers": {
+    "dashscope": {
+      "name": "DashScope Qwen TTS",
+      "endpoint": "https://dashscope-intl.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+      "auth": {
+        "header": "Authorization",
+        "prefix": "Bearer",
+        "env": "DASHSCOPE_API_KEY"
+      },
+      "defaults": {
+        "model": "qwen3-tts-flash",
+        "voice": "Dylan",
+        "lang": "English"
+      },
+      "request_template": {
+        "model": "{{model}}",
+        "input": {
+          "text": "{{text}}",
+          "voice": "{{voice}}",
+          "language_type": "{{lang}}"
+        }
+      },
+      "response": {
+        "type": "url",
+        "path": "output.audio.url"
+      },
+      "voices": {
+        "English": ["Dylan", "Cherry", "Ethan", "Serena", "Aiden", "Aria", "Brian", "Chloe", "Emma", "Harry", "Holly", "Jessica", "Luke", "Olivia"],
+        "Chinese": ["Cherry", "Ethan", "Serena", "Aiden", "Aria", "Brian", "Chloe"],
+        "Japanese": ["Cherry", "Ethan", "Serena"]
+      },
+      "notes": "International endpoint (Singapore). Use dashscope.aliyuncs.com for China mainland. Audio URL valid 24h."
+    },
+    "dashscope-instruct": {
+      "name": "DashScope Qwen TTS (Instruct)",
+      "endpoint": "https://dashscope-intl.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+      "auth": {
+        "header": "Authorization",
+        "prefix": "Bearer",
+        "env": "DASHSCOPE_API_KEY"
+      },
+      "defaults": {
+        "model": "qwen3-tts-instruct-flash",
+        "voice": "Dylan",
+        "lang": "English"
+      },
+      "request_template": {
+        "model": "{{model}}",
+        "input": {
+          "text": "{{text}}",
+          "voice": "{{voice}}",
+          "language_type": "{{lang}}",
+          "instructions": "{{instruct}}",
+          "optimize_instructions": true
+        }
+      },
+      "response": {
+        "type": "url",
+        "path": "output.audio.url"
+      },
+      "notes": "Instruction-controlled variant. Set --instruct to control tone/emotion/style."
+    },
+    "speechify": {
+      "name": "Speechify",
+      "endpoint": "https://api.sws.speechify.com/v1/audio/speech",
+      "auth": {
+        "header": "Authorization",
+        "prefix": "Bearer",
+        "env": "SPEECHIFY_API_KEY"
+      },
+      "defaults": {
+        "model": "simba-english",
+        "voice": "george"
+      },
+      "request_template": {
+        "input": "{{text}}",
+        "voice_id": "{{voice}}",
+        "audio_format": "mp3"
+      },
+      "response": {
+        "type": "base64",
+        "path": "audio_data"
+      },
+      "notes": "Returns base64-encoded audio. Requires paid Speechify API subscription."
+    }
+  }
+}
